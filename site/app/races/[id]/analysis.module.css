@@ -1,0 +1,263 @@
+.key,
+.facts small,
+.facts div,
+.who,
+.axis > div,
+.log,
+.log > * {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.key {
+  margin: 0 22px 18px;
+  gap: 20px;
+  font: 600 14px var(--mono);
+  flex-wrap: wrap;
+}
+.source {
+  margin-left: auto;
+  font: 13px "Inter Variable";
+  color: var(--dim);
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.facts > a {
+  display: block;
+  padding: 20px 23px;
+  border-radius: 11px;
+  background: linear-gradient(120deg, #191c22, #14161b);
+  border: 1px solid var(--line);
+}
+.facts > a:hover {
+  border-color: #f94860;
+}
+.facts small {
+  font: 550 14px "Inter Variable";
+  color: #dae0e9;
+}
+.facts small svg:first-child {
+  color: var(--red);
+}
+.facts small svg:last-child {
+  margin-left: auto;
+}
+.facts div {
+  font: 600 36px var(--display);
+  margin-top: 8px;
+}
+.facts span {
+  color: var(--dim);
+  font: 13px var(--mono);
+  margin-left: auto;
+}
+.board {
+  min-width: 680px;
+}
+.axis,
+.strategy summary,
+.columns,
+.paceRow {
+  display: grid;
+  align-items: center;
+  gap: 20px;
+  padding: 0 24px;
+  border-top: 1px solid var(--line);
+}
+.axis,
+.strategy summary {
+  grid-template-columns: 76px 1fr 64px;
+}
+.axis,
+.columns {
+  height: 48px;
+  background: #0f1116;
+  font: 600 12px var(--mono);
+  color: #adb3c2;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.axis > div {
+  position: relative;
+  justify-content: space-between;
+}
+.axis b {
+  position: absolute;
+  transform: translateX(-50%);
+}
+.strategy summary {
+  cursor: pointer;
+  list-style: none;
+  font: 600 16px var(--mono);
+}
+.strategy summary::-webkit-details-marker {
+  display: none;
+}
+.strategy summary > strong,
+.who {
+  border-left: 4px solid;
+  padding-left: 11px;
+}
+.strategy summary > span {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.strategy summary svg {
+  color: var(--dim);
+  transition: transform 0.2s;
+}
+.strategy[open] summary svg {
+  transform: rotate(90deg);
+  color: white;
+}
+.track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 66px;
+  background: linear-gradient(
+    transparent 47%,
+    #2a2e36 47% 53%,
+    transparent 53%
+  );
+}
+.track > i {
+  position: absolute;
+  border-left: 1px dashed #333742;
+  height: 100%;
+}
+.track > span {
+  position: absolute;
+  height: 36px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+  white-space: nowrap;
+  border: 2px solid #14161b;
+  color: var(--tyre);
+  border-radius: 7px;
+  background:
+    linear-gradient(
+      100deg,
+      color-mix(in srgb, var(--tyre) 33%, #12151e),
+      color-mix(in srgb, var(--tyre) 12%, #14161b)
+    ),
+    #14161b;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--tyre) 62%, transparent),
+    inset 4px 0 var(--tyre);
+  transition: 0.2s;
+}
+.track em {
+  display: inline;
+  width: auto;
+  height: auto;
+  background: none;
+  color: white;
+  font: 500 14px "Inter Variable";
+}
+.track > span:hover {
+  height: 42px;
+  filter: brightness(1.24);
+}
+.log {
+  padding: 10px 24px 24px;
+  flex-wrap: wrap;
+}
+.log > * {
+  padding: 12px;
+  background: #222631;
+  border-radius: 6px;
+  font-size: 14px;
+}
+.pace {
+  min-width: 830px;
+}
+.columns,
+.paceRow {
+  grid-template-columns: 90px 105px 1fr 100px 90px 110px;
+}
+.paceRow {
+  height: 64px;
+  font: 15px var(--mono);
+  color: #d3d7df;
+}
+.paceRow:hover,
+.strategy[open],
+.strategy summary:hover {
+  background: #1a1d24;
+}
+.who {
+  color: white;
+  font: 600 17px var(--mono);
+  padding: 0;
+  border: none;
+}
+.who i {
+  height: 20px;
+  width: 4px;
+}
+.gap {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding-right: 5px;
+  font-size: 14px;
+}
+.gap i {
+  height: 12px;
+  border-radius: 0 4px 4px 0;
+}
+.gap span {
+  min-width: 74px;
+}
+@media (max-width: 980px) {
+  .facts {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .facts > a {
+    padding: 12px;
+  }
+  .facts small {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .facts div {
+    font-size: 27px;
+    flex-wrap: wrap;
+  }
+  .facts span {
+    font-size: 11px;
+  }
+  .facts small svg:last-child {
+    display: none;
+  }
+  .key {
+    font-size: 12px;
+    margin: 0 14px 14px;
+    gap: 10px;
+  }
+  .source {
+    margin-left: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .track > span,
+  .gap i {
+    transform-origin: left;
+    animation: extend 0.55s cubic-bezier(0.15, 0.73, 0.25, 1) both;
+  }
+  @keyframes extend {
+    from {
+      transform: scaleX(0.02);
+      opacity: 0;
+    }
+  }
+}

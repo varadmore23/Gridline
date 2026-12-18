@@ -1,0 +1,527 @@
+.drivers,
+.teams,
+.roster,
+.history > div,
+.stats,
+.info {
+  display: grid;
+  gap: 18px;
+}
+.drivers {
+  grid-template-columns: repeat(auto-fill, minmax(min(254px, 100%), 1fr));
+}
+.teams {
+  grid-template-columns: repeat(auto-fit, minmax(min(450px, 100%), 1fr));
+}
+.filters,
+.links,
+.teamName,
+.notes,
+.trio,
+.garage,
+.back,
+.hero small,
+.label small {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.filters,
+.links,
+.garage {
+  flex-wrap: wrap;
+}
+.filters {
+  gap: 7px;
+}
+.filters a,
+.links a {
+  padding: 10px 13px;
+  border-radius: 6px;
+  border: 1px solid #353840;
+  font-size: 13px;
+  color: #c8cad1;
+}
+.filters a[aria-current] {
+  border-color: #ff435a;
+  color: white;
+  background: #2b1c23;
+}
+.tile,
+.teamTile,
+.hero,
+.teamHero,
+.archive,
+.info,
+.roster a,
+.history > div > div {
+  position: relative;
+  overflow: hidden;
+  background: #14161b;
+  border: 1px solid #2b2e36;
+  border-radius: 12px;
+  min-width: 0;
+}
+.tile,
+.teamTile {
+  display: block;
+  transition: border-color 0.24s ease;
+}
+.tile:hover,
+.teamTile:hover,
+.roster a:hover {
+  border-color: var(--livery);
+  background-color: #181b21;
+}
+.scene,
+.teamTile,
+.hero,
+.teamHero {
+  background:
+    linear-gradient(
+      120deg,
+      transparent 53%,
+      #ffffff09 53% 58%,
+      transparent 58% 60%,
+      #ffffff0d 60% 76%,
+      transparent 76%
+    ),
+    radial-gradient(
+      ellipse at 66% 65%,
+      color-mix(in srgb, var(--livery) 38%, #101217),
+      #121318 84%
+    );
+}
+.scene {
+  position: relative;
+  isolation: isolate;
+  height: 210px;
+  overflow: hidden;
+}
+.face,
+.car {
+  display: block;
+  transition: transform 0.35s ease-out;
+}
+.face {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+.scene .face {
+  width: 220px;
+  margin-left: auto;
+  margin-right: 3%;
+  position: relative;
+  z-index: -1;
+  mask-image: linear-gradient(0deg, transparent 0, #000 14%);
+}
+.face[src$="HIR.jpg"] {
+  object-position: center;
+  mask-image: linear-gradient(90deg, transparent, #000 28%);
+}
+.scene strong,
+.hero strong {
+  font: italic 800 92px/0.95 var(--display);
+  letter-spacing: -4px;
+  position: absolute;
+  left: 6%;
+  top: 4%;
+  color: var(--livery);
+  z-index: -2;
+}
+.scene .logo {
+  position: absolute;
+  left: 7%;
+  bottom: 8%;
+  width: 38px;
+  filter: drop-shadow(0 2px 4px #0009);
+}
+.tile:hover .face {
+  transform: scale(1.04);
+}
+.label {
+  padding: 16px 18px 18px;
+}
+.label h2 {
+  justify-content: space-between;
+  font-size: 28px;
+  line-height: 1.1;
+  margin: 6px 0 14px;
+}
+.label h2 svg,
+.teamName > svg,
+.roster svg {
+  color: #a8afba;
+  flex-shrink: 0;
+}
+.trio {
+  justify-content: space-between;
+  font: 600 18px var(--mono);
+  border-top: 1px solid #2d3039;
+  padding-top: 12px;
+}
+.trio small,
+.stats small {
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 10px;
+  margin: 5px 0 0;
+}
+.teamTile {
+  padding: 24px 26px;
+}
+.teamName {
+  gap: 16px;
+}
+.teamName h2 {
+  font-size: 32px;
+}
+.teamName > svg,
+.roster svg {
+  margin-left: auto;
+}
+.car {
+  width: 100%;
+  filter: drop-shadow(0 7px 5px #0009);
+}
+.teamTile .car {
+  margin: 24px 0;
+}
+.teamTile:hover .car {
+  transform: translateX(2.5%);
+}
+.notes {
+  justify-content: space-between;
+  font: 13px var(--mono);
+  color: #dadce3;
+}
+.notes span:first-child {
+  color: var(--livery);
+}
+.back {
+  font-size: 13px;
+  width: fit-content;
+  color: var(--dim);
+}
+.hero,
+.teamHero {
+  position: relative;
+  isolation: isolate;
+  padding: 34px 4%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 286px;
+}
+.hero strong {
+  font-size: 255px;
+  right: 20%;
+  left: auto;
+  opacity: 0.65;
+  top: 4%;
+}
+.hero .face {
+  position: absolute;
+  right: 4%;
+  bottom: 0;
+  width: 300px;
+  height: 100%;
+  z-index: -1;
+}
+.hero h1,
+.teamHero h1 {
+  font-size: clamp(44px, 5vw, 83px);
+  margin: 10px 0;
+  max-width: 13em;
+}
+.hero > div {
+  max-width: 60%;
+}
+.hero small,
+.teamHero small {
+  color: #e5e6e9;
+}
+.teamHero .car {
+  width: 60%;
+  max-width: 850px;
+}
+.teamHero > div {
+  width: 37%;
+}
+.garage {
+  width: fit-content;
+  font-size: 15px;
+}
+.garage img {
+  width: 30px;
+}
+.links {
+  margin-top: 24px;
+}
+.links a {
+  min-height: 44px;
+}
+.archive,
+.info,
+.history > div > div {
+  padding: 24px;
+}
+.archive p,
+.info p {
+  font-size: 14px;
+  margin-top: 16px;
+}
+.archive p:last-child {
+  font-size: 12px;
+}
+.archive a,
+.source {
+  display: inline;
+  text-decoration: underline;
+}
+.stats {
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  margin-top: 16px;
+}
+.stats > div {
+  font: 600 25px var(--mono);
+  border-top: 2px solid var(--livery);
+  padding-top: 7px;
+}
+.stats small {
+  margin-bottom: 7px;
+}
+.history > div {
+  grid-template-columns: repeat(auto-fit, minmax(min(186px, 100%), 1fr));
+  margin-top: 14px;
+  gap: 10px;
+}
+.history > div > div {
+  padding: 16px;
+  border-left: 2px solid var(--livery);
+}
+.history h3 {
+  margin: 7px 0 0;
+}
+.page td .lap {
+  color: var(--livery);
+  justify-content: flex-end;
+}
+.page td:first-child {
+  color: white;
+}
+.info {
+  grid-template-columns: 1fr 1fr;
+  gap: 4%;
+}
+.info dl {
+  margin: 0;
+}
+.info dl > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+.info dt {
+  color: var(--dim);
+  white-space: nowrap;
+}
+.info dd {
+  margin: 0;
+  text-align: right;
+}
+.info .back {
+  margin-top: 16px;
+  color: var(--livery);
+}
+.roster {
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+}
+.roster a {
+  padding-right: 18px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--livery) 17%, #17181d),
+    #17181d
+  );
+}
+.roster .face {
+  width: 88px;
+  height: 90px;
+}
+@media (max-width: 880px) {
+  .hero strong {
+    display: none;
+  }
+  .hero .face {
+    width: 38%;
+    right: 0;
+    object-fit: contain;
+    object-position: bottom;
+  }
+  .hero .face[src$="HIR.jpg"] {
+    object-position: center;
+    object-fit: cover;
+  }
+  .teamHero {
+    min-height: 210px;
+  }
+  .teamHero .car {
+    width: 52%;
+  }
+  .teamHero > div {
+    width: 45%;
+  }
+  .teamHero h1,
+  .hero h1 {
+    font-size: 42px;
+  }
+  .info {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+}
+@media (max-width: 600px) {
+  .filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 6px;
+  }
+  .filters a {
+    white-space: nowrap;
+  }
+  .drivers {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .scene {
+    height: 138px;
+  }
+  .scene .face {
+    width: 135px;
+    margin-right: 0;
+  }
+  .scene strong {
+    font-size: 48px;
+    letter-spacing: -2px;
+  }
+  .scene .logo {
+    width: 25px;
+  }
+  .label {
+    padding: 12px 9px;
+  }
+  .label small {
+    font-size: 10px;
+    gap: 5px;
+  }
+  .label h2 {
+    font-size: 20px;
+    min-height: 44px;
+    margin: 3px 0 7px;
+  }
+  .label h2 svg {
+    display: none;
+  }
+  .trio {
+    gap: 4px;
+    font-size: 14px;
+  }
+  .trio small {
+    letter-spacing: 0;
+    font-size: 9px;
+  }
+  .teamTile {
+    padding: 16px;
+  }
+  .teamName h2 {
+    font-size: 25px;
+  }
+  .teamName small {
+    font-size: 10px;
+  }
+  .hero,
+  .teamHero {
+    min-height: 220px;
+    padding: 18px;
+  }
+  .hero > div {
+    max-width: 100%;
+  }
+  .hero .face {
+    width: 46%;
+    height: 75%;
+    object-fit: cover;
+    object-position: top;
+  }
+  .hero h1 {
+    font-size: 34px;
+    max-width: 55%;
+  }
+  .hero small {
+    font-size: 11px;
+  }
+  .links {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    margin-top: 10px;
+  }
+  .links a:last-child {
+    display: none;
+  }
+  .garage {
+    font-size: 13px;
+  }
+  .teamHero {
+    display: block;
+  }
+  .teamHero > div {
+    width: 100%;
+  }
+  .teamHero .car {
+    width: 100%;
+    margin-top: 15px;
+  }
+  .info,
+  .archive {
+    padding: 16px;
+  }
+  .stats {
+    gap: 10px;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .stats > div {
+    font-size: 18px;
+  }
+  .stats small {
+    letter-spacing: 0;
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .face,
+  .car,
+  .tile,
+  .teamTile {
+    transition: none;
+  }
+  .tile:hover .face,
+  .teamTile:hover .car {
+    transform: none;
+  }
+}
+.notes span:first-child,.info .model{
+  font:italic 800 clamp(26px,2vw,36px)/1.1 var(--display);
+  letter-spacing:.035em;
+  text-transform:uppercase;
+  color:color-mix(in srgb,var(--livery) 80%,white);
+}
+.notes{gap:10px;align-items:center;flex-wrap:wrap}

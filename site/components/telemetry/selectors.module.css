@@ -1,0 +1,136 @@
+.bar {
+  display: grid;
+  gap: 14px;
+  margin: 20px 0;
+  position: relative;
+}
+.row,
+.slots,
+.slot,
+.mode,
+.arrows {
+  display: flex;
+  align-items: end;
+  gap: 10px;
+}
+.slots {
+  position: relative;
+  gap: 52px;
+}
+.bar label {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  color: var(--dim);
+  font: 11px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  gap: 6px;
+}
+.bar select {
+  appearance: auto;
+  position: static;
+  width: 100%;
+  min-width: 0;
+  opacity: 1;
+  color: white;
+  background: #181a20;
+  border: 1px solid #353944;
+  border-radius: 6px;
+  font:
+    13px "Inter Variable",
+    sans-serif;
+  padding: 10px 8px;
+  text-overflow: ellipsis;
+}
+.mode,
+.arrows {
+  gap: 4px;
+}
+.bar button {
+  height: 39px;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.bar button[aria-pressed="true"] {
+  border-color: var(--red);
+  background: #371922;
+}
+.slot {
+  flex: 1;
+  min-width: 0;
+}
+.arrows button,
+.bar .swap {
+  padding: 6px;
+}
+.bar .swap {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 36px;
+}
+.bar button:disabled {
+  opacity: 0.36;
+  cursor: default;
+}
+.bar[aria-busy="true"] {
+  opacity: 0.65;
+  pointer-events: none;
+}
+.bar[aria-busy="true"] small {
+  color: white;
+}
+@media (max-width: 980px) {
+  .slots {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .slot {
+    width: 100%;
+    padding-right: 44px;
+  }
+  .bar .swap {
+    left: auto;
+    right: 0;
+    bottom: 35%;
+    transform: none;
+  }
+  .bar .slot:only-child {
+    padding-right: 0;
+  }
+}
+@media (max-width: 670px) {
+  .row {
+    flex-wrap: wrap;
+  }
+  .mode {
+    width: 100%;
+  }
+  .mode button {
+    flex: 1;
+  }
+  .slot {
+    gap: 5px;
+    padding-right: 0;
+  }
+  .slots {
+    gap: 20px;
+  }
+  .bar .swap {
+    height: 24px;
+    width: 28px;
+    top: calc(50% - 4px);
+    right: 4px;
+  }
+  .bar select {
+    font-size: 12px;
+    padding: 10px 3px;
+  }
+  .bar small {
+    font-size: 11px;
+  }
+  .arrows button {
+    padding: 4px;
+  }
+}

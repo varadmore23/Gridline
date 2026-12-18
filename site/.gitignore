@@ -1,0 +1,11 @@
+*.zip
+/data/
+/work/
+node_modules/
+.next/
+coverage/
+.env*
+!.env.example
+__pycache__/
+next-env.d.ts
+*.tsbuildinfo

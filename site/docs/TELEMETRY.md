@@ -1,0 +1,9 @@
+# Lap workspace
+
+The comparison page accepts `/telemetry?a=LEC&b=RUS&round=1&session=Race&lap=10&lapB=12`. Use `/telemetry?driver=LEC&round=1&session=Race&lap=10` for an individual trace. When switching sessions the selectors default to the quickest clean timed trace per driver, then the first timed trace, then the first indexed trace. Australia race defaults to lap 10 where present. Timing marked with an asterisk is incomplete or outside the clean-lap filter in [TRACKS](TRACKS.md). Sector timing requires consistent split and trace durations. Nearest samples on recorded distance align the channels and the map follows the first driver. Comparison metrics describe each full available trace, including selected non-clean laps, and should be interpreted in context.
+
+Run `sh scripts/sample-telemetry.sh` followed by `python3 scripts/lap_index.py` to refresh the server-side file index. It joins the pinned tree to session timing and roster data. The current snapshot lists 68,013 filenames in 115 sessions. The index is a discovery aid only. Source values remain unverified until loaded. The page supplies only the selected roster and up to two validated traces.
+
+The server requires the ignored partial clone in data/2026, git and network access for uncached blobs. Each server instance caches up to 24 normalized traces and reuses in-flight requests. Six prevalidated Australian GP traces can be served offline. Missing channels, malformed samples and decreasing distance or non-increasing timestamps yield an availability warning. Position jumps or collapsed geometry hide the map. Invalid URL combinations display a fallback notice. A hosted deployment without the partial clone would need a persistent data service.
+
+Run `GRIDLINE_CHECK_SOURCE=1 npx vitest run tests/laps.test.ts tests/plots.test.ts` to exercise the adapter and plotting logic.
